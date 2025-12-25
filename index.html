@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Physics Mock Test - Part 6</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff8e1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #bf360c, #d84315); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #ffccbc; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ffab91; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #bf360c; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fff8e1; border-color: #bf360c; }
+        #submit-btn { width: 100%; padding: 15px; background: #bf360c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #bf360c; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #bf360c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Physics Paper-2: Part 6</h1>
+        <p>Heat & Thermodynamics - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #bf360c; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Physics Part 6 Results</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The SI unit of Heat is: | ఉష్ణం యొక్క SI ప్రమాణం ఏది?", options: ["Kelvin", "Celsius", "Joule | జౌల్", "Calorie"], correct: 2 },
+        { q: "2. The transfer of heat in solids occurs primarily through: | ఘనపదార్థాలలో ఉష్ణ ప్రసారం ప్రధానంగా దేని ద్వారా జరుగుతుంది?", options: ["Convection | ఉష్ణ సంవహనం", "Conduction | ఉష్ణ వాహనం", "Radiation | ఉష్ణ వికిరణం", "Evaporation"], correct: 1 },
+        { q: "3. Heat from the Sun reaches Earth through: | సూర్యుని నుండి ఉష్ణం భూమికి ఏ ప్రక్రియ ద్వారా చేరుతుంది?", options: ["Conduction", "Convection", "Radiation | ఉష్ణ వికిరణం", "None"], correct: 2 },
+        { q: "4. The normal temperature of a human body is: | మానవ శరీర సాధారణ ఉష్ణోగ్రత ఎంత?", options: ["37°C / 98.6°F | 37°C / 98.6°F", "35°C / 95°F", "40°C / 104°F", "32°C / 90°F"], correct: 0 },
+        { q: "5. Absolute zero temperature is: | పరమ శూన్య ఉష్ణోగ్రత ఎంత?", options: ["0°C", "273 K", "-273.15°C / 0 K | -273.15°C / 0 K", "100 K"], correct: 2 },
+        { q: "6. Which substance has the highest specific heat capacity? | ఏ పదార్థానికి విశిష్టోష్ణం అత్యధికంగా ఉంటుంది?", options: ["Iron | ఇనుము", "Copper | రాగి", "Water | నీరు", "Ice | మంచు"], correct: 2 },
+        { q: "7. Why are gaps left between railway tracks? | రైల్వే పట్టాల మధ్య ఖాళీలు ఎందుకు వదులుతారు?", options: ["To save material", "To allow for thermal expansion | ఉష్ణ వ్యాకోచం కోసం", "To reduce friction", "To increase speed"], correct: 1 },
+        { q: "8. Sea breeze flows during: | సముద్ర పవనాలు ఎప్పుడు వీస్తాయి?", options: ["Night | రాత్రి పూట", "Day | పగలు", "Rainy season", "Always"], correct: 1 },
+        { q: "9. Land breeze flows from: | భూ పవనాలు ఎటు నుండి ఎటు వీస్తాయి?", options: ["Sea to Land", "Land to Sea | భూమి నుండి సముద్రం వైపు", "North to South", "None"], correct: 1 },
+        { q: "10. In a clinical thermometer, the kink prevents: | క్లినికల్ థర్మామీటర్‌లో ఉండే 'కింక్' దేనిని నిరోధిస్తుంది?", options: ["Heat loss", "Backflow of mercury | పాదరసం వెనక్కి వెళ్ళడాన్ని", "Breakage", "Overheating"], correct: 1 },
+        { q: "11. The amount of heat required to raise temperature of 1g of water by 1°C is: | 1గ్రా నీటి ఉష్ణోగ్రతను 1°C పెంచడానికి అవసరమైన ఉష్ణం:", options: ["1 Joule", "1 Calorie | 1 క్యాలరీ", "1 Kelvin", "1 Watt"], correct: 1 },
+        { q: "12. Evaporation causes: | బాష్పీభవనం వల్ల ఏమి కలుగుతుంది?", options: ["Heating", "Cooling | చల్లదనం", "No change", "Boiling"], correct: 1 },
+        { q: "13. Cooking utensils are usually made of metals because they are: | వంట పాత్రలు లోహాలతో ఎందుకు తయారవుతాయి?", options: ["Bad conductors", "Good conductors of heat | ఉష్ణ వాహకాలు", "Cheap", "Hard"], correct: 1 },
+        { q: "14. Heat required to change 1kg of solid into liquid at its melting point is: | ద్రవీభవన గుప్త ఉష్ణం అనగా ఏమిటి?", options: ["Specific heat", "Latent heat of fusion | ద్రవీభవన గుప్త ఉష్ణం", "Latent heat of vaporization", "Thermal capacity"], correct: 1 },
+        { q: "15. Which scale of temperature has no negative values? | ఏ ఉష్ణోగ్రత స్కేలులో ఋణ విలువలు ఉండవు?", options: ["Celsius", "Fahrenheit", "Kelvin | కెల్విన్", "None"], correct: 2 },
+        { q: "16. Why do we wear white clothes in summer? | వేసవిలో తెల్లని బట్టలు ఎందుకు ధరిస్తారు?", options: ["They absorb more heat", "They reflect most of the heat | అవి ఉష్ణాన్ని పరావర్తనం చేస్తాయి", "They look cool", "They are thin"], correct: 1 },
+        { q: "17. The process of change of gas into liquid is called: | వాయువు ద్రవంగా మారే ప్రక్రియను ఏమంటారు?", options: ["Evaporation", "Condensation | సాంద్రీకరణం", "Sublimation", "Freezing"], correct: 1 },
+        { q: "18. Thermos flask prevents heat loss by: | థర్మాస్ ఫ్లాస్క్ ఉష్ణ నష్టాన్ని ఎలా నిరోధిస్తుంది?", options: ["Conduction", "Convection", "Radiation", "All of the above | పైవన్నీ"], correct: 3 },
+        { q: "19. Bimetallic strips work on the principle of: | ద్విలోహ పట్టీలు ఏ సూత్రంపై పనిచేస్తాయి?", options: ["Different thermal expansion | విభిన్న ఉష్ణ వ్యాకోచం", "Same conductivity", "Magnetism", "Electricity"], correct: 0 },
+        { q: "20. At what temperature are Celsius and Fahrenheit scales equal? | సెల్సియస్ మరియు ఫారెన్‌హీట్ స్కేళ్లు ఏ ఉష్ణోగ్రత వద్ద సమానంగా ఉంటాయి?", options: ["0°", "100°", "-40° | -40°", "32°"], correct: 2 },
+        { q: "21. Heat always flows from: | ఉష్ణం ఎల్లప్పుడూ ఎటు నుండి ఎటు ప్రవహిస్తుంది?", options: ["Lower to higher temperature", "Higher to lower temperature | అధిక నుండి అల్ప ఉష్ణోగ్రత వైపు", "Always remains same", "None"], correct: 1 },
+        { q: "22. Sublimation is the process where a solid changes directly into: | ఉత్పతనం (Sublimation) లో ఘనపదార్థం నేరుగా దేనిగా మారుతుంది?", options: ["Liquid", "Gas | వాయువు", "Plasma", "Ice"], correct: 1 },
+        { q: "23. Latent heat of vaporization of water is: | నీటి ఆవిరి గుప్త ఉష్ణం ఎంత?", options: ["80 cal/g", "540 cal/g | 540 cal/g", "100 cal/g", "1 cal/g"], correct: 1 },
+        { q: "24. Handles of tea kettles are made of wood or plastic because they are: | టీ కేటిల్ హ్యాండిల్స్ ప్లాస్టిక్ తో ఎందుకు ఉంటాయి?", options: ["Insulators | ఉష్ణ బంధకాలు", "Conductors", "Strong", "Flexible"], correct: 0 },
+        { q: "25. The boiling point of water on Fahrenheit scale is: | ఫారెన్‌హీట్ స్కేలులో నీటి మరిగే స్థానం ఎంత?", options: ["100°F", "212°F | 212°F", "32°F", "373°F"], correct: 1 },
+        { q: "26. Why does ice float on water? | మంచు నీటిపై ఎందుకు తేలుతుంది?", options: ["It is colder", "Its density is less than water | దాని సాంద్రత నీటికంటే తక్కువ", "It is solid", "It is white"], correct: 1 },
+        { q: "27. Greenhouse effect is related to: | గ్రీన్‌హౌస్ ప్రభావం దేనికి సంబంధించింది?", options: ["Global cooling", "Global warming | భూతాపం పెరగడం", "Rainfall", "Tides"], correct: 1 },
+        { q: "28. Anomaly of water occurs between: | నీటి అసంగత వ్యాకోచం ఏ ఉష్ణోగ్రతల మధ్య జరుగుతుంది?", options: ["0°C to 100°C", "0°C to 4°C | 0°C నుండి 4°C", "4°C to 10°C", "Above 100°C"], correct: 1 },
+        { q: "29. Specific heat of a substance depends on: | ఒక పదార్థ విశిష్టోష్ణం దేనిపై ఆధారపడుతుంది?", options: ["Mass", "Volume", "Nature of material | పదార్థ స్వభావం", "Area"], correct: 2 },
+        { q: "30. Humidity is measured by: | గాలిలో తేమను (ఆర్ద్రతను) దేనితో కొలుస్తారు?", options: ["Hydrometer", "Hygrometer | హైగ్రోమీటర్", "Barometer", "Lactometer"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
